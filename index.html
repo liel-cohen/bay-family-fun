@@ -684,6 +684,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 --b1:#fddcbc;--b2:#f8b17f;--b3:#dd6d38;--b4:#a3431b;--b1i:#6a2f0d;--ok:light-dark(#1d7a46,#5fd08f);
 /* one colour per category group: c = background, i = icon */
 --g0c:#c5e8ab;--g0i:#2f5a1e;--g1c:#dccdf7;--g1i:#4b3285;--g2c:#ffb5dc;--g2i:#7d1450;--g3c:#ffd684;--g3i:#6b4300;--g4c:#ffc6bb;--g4i:#7d2a1c;--g5c:#aee0fa;--g5i:#0f4a6b;
+--rb:light-dark(#1f6468,#9ad6d1);--rt:light-dark(#ffffff,#123c40);
 /* bay drawing */
 --s-sun:light-dark(#ffe2a0,#f3ead0);--s-cloud:light-dark(#eef8f6,#3c6b6b);--s-far:light-dark(#74bdb7,#2c6462);--s-hill:light-dark(#5fa88a,#2a5f4c);--s-hill2:light-dark(#7dbb80,#386b45);--s-sea:light-dark(#4f9fae,#17434d);--s-bridge:light-dark(#d9602b,#c8612f)}
 .gp{--gc:#ffcb99;--gi:#7a3606}.g0{--gc:var(--g0c);--gi:var(--g0i)}.g1{--gc:var(--g1c);--gi:var(--g1i)}.g2{--gc:var(--g2c);--gi:var(--g2i)}.g3{--gc:var(--g3c);--gi:var(--g3i)}.g4{--gc:var(--g4c);--gi:var(--g4i)}.g5{--gc:var(--g5c);--gi:var(--g5i)}
@@ -880,24 +881,30 @@ details.grp>div{padding-bottom:14px}
 .card .ic{width:52px;height:52px;border-radius:18px;background:var(--gc,var(--soft));color:var(--gi,var(--mut))}.card .ic svg.i{width:27px;height:27px}
 .d-cats .tag{background:var(--gc,var(--soft));color:var(--gi,var(--ink));padding:4px 10px;border-radius:14px}
 .gh{display:flex;align-items:center;gap:8px}.gh::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--gc)}
-.chips{gap:10px;padding:10px 0 12px}
-.chips .chip{flex-direction:column;justify-content:flex-start;gap:4px;width:64px;min-height:84px;padding:0;border:0;border-radius:14px;background:none;color:var(--on);font-size:12px;line-height:1.15;white-space:normal;text-align:center}
-.chips .chip svg.i{width:52px;height:52px;padding:13px;border-radius:50%;background:var(--gc,#fff);color:var(--gi,#123c40);box-shadow:0 2px 5px rgba(18,60,64,.18);transition:transform .15s}
+.chips{gap:14px;padding:12px 0 12px}
+.chips .chip{flex-direction:column;justify-content:flex-start;gap:5px;width:auto;min-width:56px;min-height:62px;padding:0 1px;border:0;border-radius:14px;background:none;color:var(--on);font-size:12px;line-height:1.2;white-space:nowrap;text-align:center}
+.chips .chip svg.i{width:42px;height:42px;padding:10px;border-radius:50%;background:var(--gc,#fff);color:var(--gi,#123c40);box-shadow:0 2px 5px rgba(18,60,64,.18);transition:transform .15s}
 .chips .chip:hover svg.i{transform:scale(1.06)}
 .chips .chip[aria-pressed=true]{background:none;color:var(--on);font-weight:700}
 .chips .chip{position:relative}.chips .chip[aria-pressed=true] svg.i{background:var(--on);color:var(--brand);box-shadow:0 0 0 2px var(--brand),0 0 0 4px var(--on)}
-.chips .chip[aria-pressed=true]::after{content:"";position:absolute;top:-2px;inset-inline-end:2px;width:22px;height:22px;border-radius:50%;background:#c24e1a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/16px no-repeat;border:2px solid var(--brand)}
-.act{display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:0 0 10px}.act:empty{display:none}.act::-webkit-scrollbar{display:none}
-.act button{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 12px;border-radius:18px;border:0;background:var(--on);color:var(--brand);font:500 14px/1 inherit;font-family:inherit;cursor:pointer}.act button svg.i{width:15px;height:15px;stroke-width:2.5}.act .aclr{background:none;color:var(--on);text-decoration:underline;padding:0 6px}
+.chips .chip[aria-pressed=true]::after{content:"";position:absolute;top:-3px;inset-inline-end:calc(50% - 25px);width:20px;height:20px;border-radius:50%;background:#c24e1a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat;border:2px solid var(--brand)}
+.act{display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:0 0 8px}.act:empty{display:none}.act::-webkit-scrollbar{display:none}
+.act button{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:0 12px;border-radius:17px;border:0;background:var(--on);color:var(--brand);font:500 14px/1 inherit;font-family:inherit;cursor:pointer}.act button svg.i{width:15px;height:15px;stroke-width:2.5}.act .aclr{background:none;color:var(--on);text-decoration:underline;padding:0 6px}
 .chips .chip:focus-visible{outline-offset:-1px}
-.cdiv{height:40px;margin-top:6px;align-self:flex-start}
+.cdiv{height:32px;margin-top:5px;align-self:flex-start}
 .scene{display:block;height:96px;background:var(--brand);margin:0 calc(-1*max(16px,env(safe-area-inset-right))) 0 calc(-1*max(16px,env(safe-area-inset-left)));width:calc(100% + max(16px,env(safe-area-inset-right)) + max(16px,env(safe-area-inset-left)))}
 .nomail .wrme,.nomail .pvn .wrl{display:none}.lenl{margin:4px 0}.lenl:empty{display:none}.wrme{margin:26px 0 8px;padding:18px 16px;border-radius:18px;background:var(--soft);text-align:center}.wrme p{margin:0 0 10px}.pvn .linkb{padding:0;min-height:24px;font-size:13px}
+.reg h2{position:sticky;top:0;z-index:3;margin:0 calc(-1*max(16px,env(safe-area-inset-right))) 0 calc(-1*max(16px,env(safe-area-inset-left)));background:var(--rb);color:var(--rt);padding:10px max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left))}
+.reg h2:has(.rbar){padding:0}.reg h2 .hint{color:inherit}.reg{margin-top:26px}.reg .fam{margin:8px 0 10px}
+.rbar{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;height:40px;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));border:0;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
+.rn{display:flex;align-items:center;gap:6px;min-width:0}.rl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.reg h2{font-size:16px}.jl small{display:block;font-size:13px;font-weight:500;opacity:.9}.rc{display:inline-block;flex:none;min-width:24px;padding:0 6px;border-radius:10px;background:var(--rt);color:var(--rb);font-size:13px;line-height:20px;text-align:center}
+.rj{flex:none;display:inline-flex;align-items:center;gap:2px;font-size:13px;font-weight:500}.rj svg.i{width:16px;height:16px}.rbar:focus-visible{outline:3px solid var(--rt);outline-offset:-5px}
+.rmore{margin-top:4px;width:100%;justify-content:center}.rmore[aria-expanded=false]{background:var(--brand);color:var(--on);border-color:transparent;font-weight:600;box-shadow:0 2px 8px light-dark(rgba(18,60,64,.18),rgba(0,0,0,.35))}.jl{display:grid;padding-bottom:12px}.jl button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:50px;padding:8px 4px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:16px;text-align:start;cursor:pointer}.jl b{color:var(--mut);font-weight:500}
 .pvn{margin:4px 0 0;text-align:center;font-size:13px;color:var(--mut)}
 .conf{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .conf i{position:absolute;top:-14px;animation:fall var(--d) var(--w) cubic-bezier(.3,.5,.7,1) both}
 @keyframes fall{0%{transform:translate3d(0,0,0) rotate(0);opacity:1}75%{opacity:1}100%{transform:translate3d(var(--x),92vh,0) rotate(var(--r));opacity:0}}
-@media (max-width:599px){.brand p{display:none}.brand h1{font-size:20px}.hbtn{padding:0 10px;font-size:15px}.chips{padding:10px 0 8px}.srow{margin-top:8px}}
+@media (max-width:599px){.brand p{display:none}.brand h1{font-size:20px}.hbtn{padding:0 10px;font-size:15px}.chips{padding:12px 0 10px}.srow{margin-top:8px}header{padding-top:max(8px,env(safe-area-inset-top))}}
 @media (min-width:960px){
  .leaflet-bottom{bottom:0}
  main{grid-template-columns:440px minmax(0,1fr)}
@@ -955,6 +962,7 @@ details.grp>div{padding-bottom:14px}
 <div class="ov" id="cityd" role="dialog" aria-modal="true"></div>
 <div class="ov" id="sugg" role="dialog" aria-modal="true"></div>
 <div class="sheet" id="rnd" role="dialog" aria-modal="true" aria-labelledby="rndt"></div>
+<div class="sheet" id="jump"></div>
 <div class="sheet" id="more" role="dialog" aria-modal="true" aria-labelledby="moret"></div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -1003,7 +1011,7 @@ unk:'לא ידוע',publish:'פרסום',save:'שמירת השינויים',canc
 e_name:'חסר שם למקום.',e_loc:'צריך לבחור עיר או להדביק קישור לגוגל מפות.',e_contact:'אסור לכתוב מספרי טלפון או כתובות מייל.',e_links:'אפשר עד שני קישורים.',e_maps:'הקישור לא נראה כמו קישור לגוגל מפות.',
 okt:'פורסם!',okp:'בתצוגה המקדימה השינוי נשמר רק עד רענון הדף. באתר עצמו: שינוי שעבר את הבדיקות האוטומטיות עולה מיד, וכל גרסה נשמרת.',okview:'לצפייה במקום',
 filt:'סינון',region:'אזור',ages:'גילאים',practical:'מידע שימושי',showN:n=>'הצגת '+n+' מקומות',
-cityt:'מאיפה יוצאים?',simil:'לא נמצאה התאמה מדויקת, אלה התוצאות הדומות ביותר.',rmf:x=>'הסרת הסינון: '+x,seas_only:'עונתי',seas_chk:'עונתי, כדאי לבדוק מתי',rough:'הערכה בלבד, כדאי לבדוק לפני שיוצאים.',lenh:'אורך מסלול ההליכה',addloc:'הוספת מיקום כדי לראות מרחקים',rmloc:'הסרה',cityweb:'בחרו עיר או השתמשו במיקום שלכם. המיקום נשאר במכשיר ולא נשלח לאתר.',cityh:'בתצוגה המקדימה אין גישה למיקום הטלפון, אז בוחרים עיר. באתר עצמו יהיה גם כפתור ״המיקום שלי״.',useloc:'המיקום שלי',nogeo:'אין גישה למיקום. בחרו עיר.',
+cityt:'מאיפה יוצאים?',myreg:'האזור שלי',jump:'לאזור אחר',jumpt:'לאיזה אזור לעבור?',rmore:n=>'עוד '+n+' מקומות באזור',rless:'להציג פחות',simil:'לא נמצאה התאמה מדויקת, אלה התוצאות הדומות ביותר.',rmf:x=>'הסרת הסינון: '+x,seas_only:'עונתי',seas_chk:'עונתי, כדאי לבדוק מתי',rough:'הערכה בלבד, כדאי לבדוק לפני שיוצאים.',lenh:'אורך מסלול ההליכה',addloc:'הוספת מיקום כדי לראות מרחקים',rmloc:'הסרה',cityweb:'בחרו עיר או השתמשו במיקום שלכם. המיקום נשאר במכשיר ולא נשלח לאתר.',cityh:'בתצוגה המקדימה אין גישה למיקום הטלפון, אז בוחרים עיר. באתר עצמו יהיה גם כפתור ״המיקום שלי״.',useloc:'המיקום שלי',nogeo:'אין גישה למיקום. בחרו עיר.',
 pricefree:'כניסה חופשית',adult:'מבוגר',kid:'ילד',paysfrom:a=>'ילדים משלמים מגיל '+a,newtag:'חדש',
 agesT:r=>'גילאי '+r,agesAll:'כל הגילאים',agesh:'אפשר לבחור כמה',na_more:n=>n==1?'יש עוד מקום אחד בלי מידע על גיל':'יש עוד '+n+' מקומות בלי מידע על גיל',na_in:n=>n==1?'כולל מקום אחד בלי מידע על גיל':'כולל '+n+' מקומות בלי מידע על גיל',na_show:'הצגה',na_hide:'הסתרה',na_tag:'גיל לא ידוע',na_opt:'ללא מידע על גיל',branches:n=>n+' סניפים',brh:'סניפים',spots:n=>n+' מקומות',spoth:'איפה',brsort:'בחרו עיר כדי לראות קודם את הסניף הקרוב',brnote:'זו רשת עם כמה סניפים. סניף חסר או נסגר? חזרו לעמוד המקום, לחצו על ״יש לי מה להוסיף״ ובחרו ״משהו כאן לא נכון״.',gmshort:'גוגל מפות',rnd:'הגרלה',rndt:'מקום אקראי',rndall:n=>'מתוך כל '+n+' המקומות',rndsome:n=>'מתוך '+n+' מקומות שמתאימים לחיפוש ולסינון',rndone:'רק מקום אחד מתאים לחיפוש ולסינון',
 rndw:'ככל שיש למקום יותר המלצות, הסיכוי שלו לעלות גבוה יותר.',again:'עוד הגרלה',openp:'לפרטי המקום',
@@ -1031,7 +1039,7 @@ unk:'Unknown',publish:'Publish',save:'Save changes',cancel:'Cancel',
 e_name:'The place needs a name.',e_loc:'Choose a city or paste a Google Maps link.',e_contact:'Phone numbers and email addresses are not allowed.',e_links:'Up to two links.',e_maps:'That doesn’t look like a Google Maps link.',
 okt:'Published!',okp:'In this preview the change lasts until you reload. On the live site, a change that passes the automatic checks goes live at once and every version is kept.',okview:'View the place',
 filt:'Filters',region:'Region',ages:'Ages',practical:'Practical',showN:n=>'Show '+n+' places',
-cityt:'Where are you starting from?',simil:'No exact match, so these are the closest results.',rmf:x=>'Remove filter: '+x,seas_only:'Seasonal',seas_chk:'Seasonal, check when',rough:'A rough estimate, so check before you go.',lenh:'Length of the walk',addloc:'Add a location to see distances',rmloc:'Remove',cityweb:'Pick a city or use your location. Your location stays on your device and is not sent to the site.',cityh:'This preview can’t use your phone’s location, so pick a city. The live site will also have a “my location” button.',useloc:'My location',nogeo:'Location not available. Pick a city.',
+cityt:'Where are you starting from?',myreg:'My region',jump:'Other regions',jumpt:'Which region?',rmore:n=>n+' more places in this region',rless:'Show fewer',simil:'No exact match, so these are the closest results.',rmf:x=>'Remove filter: '+x,seas_only:'Seasonal',seas_chk:'Seasonal, check when',rough:'A rough estimate, so check before you go.',lenh:'Length of the walk',addloc:'Add a location to see distances',rmloc:'Remove',cityweb:'Pick a city or use your location. Your location stays on your device and is not sent to the site.',cityh:'This preview can’t use your phone’s location, so pick a city. The live site will also have a “my location” button.',useloc:'My location',nogeo:'Location not available. Pick a city.',
 pricefree:'Free entry',adult:'Adult',kid:'Kid',paysfrom:a=>'Kids pay from age '+a,newtag:'new',
 agesT:r=>'Ages '+r,agesAll:'All ages',agesh:'choose as many as fit',na_more:n=>n==1?'1 more place has no age info':n+' more places have no age info',na_in:n=>n==1?'Including 1 place with no age info':'Including '+n+' places with no age info',na_show:'Show',na_hide:'Hide',na_tag:'Age unknown',na_opt:'No age info',branches:n=>n+' branches',brh:'Branches',spots:n=>n+' locations',spoth:'Locations',brsort:'Choose a city to see the nearest branch first',brnote:'This is a chain with several branches. Is one missing or closed? Go back to the place, tap “I have something to add” and choose “Something here is wrong”.',gmshort:'Google Maps',rnd:'Random',rndt:'Random place',rndall:n=>'Out of all '+n+' places',rndsome:n=>'Out of '+n+' places that match your search and filters',rndone:'Only one place matches your search and filters',
 rndw:'The more recommendations a place has, the likelier it is to come up.',again:'Pick another',openp:'See details',
@@ -1050,7 +1058,7 @@ museum:'<path d="M3 21h18M5 21V11M9.5 21V11M14.5 21V11M19 21V11M2 10l10-6 10 6z"
 animals:'<circle cx="5.5" cy="10" r="2"/><circle cx="9.5" cy="5.5" r="2"/><circle cx="14.5" cy="5.5" r="2"/><circle cx="18.5" cy="10" r="2"/><path d="M12 12c-3 0-6 4-6 6.5S9 21 12 19.5 18 21 18 18.5 15 12 12 12z"/>',
 indoor_play:'<rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/><rect x="8" y="3" width="8" height="8" rx="1"/>',
 rides:'<circle cx="12" cy="10" r="7"/><path d="M12 3v14M5 10h14M7 5l10 10M17 5L7 15M8 22l4-12 4 12"/>',
-cal:'<path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/>',seasonal:'<path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C10 2 5 3 7 7M12 7c2-5 7-4 5 0"/>',picking:'<path d="M12 7c-5 0-8 3-8 7s3 7 8 7 8-3 8-7-3-7-8-7zM12 7v14M12 7c0-2 1-3 3-4"/>',
+down:'<path d="M6 9l6 6 6-6"/>',cal:'<path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/>',seasonal:'<path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C10 2 5 3 7 7M12 7c2-5 7-4 5 0"/>',picking:'<path d="M12 7c-5 0-8 3-8 7s3 7 8 7 8-3 8-7-3-7-8-7zM12 7v14M12 7c0-2 1-3 3-4"/>',
 library:'<path d="M3 5c3-1 6-1 9 1v14c-3-2-6-2-9-1zM21 5c-3-1-6-1-9 1v14c3-2 6-2 9-1z"/>',
 trails:'<path d="M7 21v-4M7 17l-3-5h6zM7 12l-2-4h4zM11 21c0-4 8-3 8-7s-4-3-4-6 3-3 3-5"/>',
 older_kids:'<circle cx="12" cy="8" r="3.5"/><path d="M5 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5M7.5 6.5h11"/>',
@@ -1186,7 +1194,7 @@ const now=new Date();const TODAY=now.getFullYear()+'-'+String(now.getMonth()+1).
 let L=store.get('lang','he');if(L!=='he'&&L!=='en')L='he';
 const t=(k,...a)=>{const v=S[L][k];return typeof v==='function'?v(...a):(v??k)};
 const li=L=>L==='he'?0:1;
-const st={q:'',cats:new Set(),regs:new Set(),ages:new Set(),flags:new Set(),lens:new Set(),sort:'rec',noAge:false,here:store.get('here',null),view:'list',sel:null};
+const st={q:'',cats:new Set(),regs:new Set(),ages:new Set(),flags:new Set(),lens:new Set(),open:new Set(),sort:'rec',noAge:false,here:store.get('here',null),view:'list',sel:null};
 let E=[],CITY={},CITIES=[],GEO=null,map=null,mk=null,myRecs=new Set(store.get('recs',[])),nextId=1000;
 
 const fmtM=d=>{if(!d)return'';const[y,m]=d.split('-');return MON[L][+m-1]+' '+y};
@@ -1318,6 +1326,20 @@ function card(e,extra='',from,at){
 function ageLine(){
  let n=0;if(st.ages.size){const k=st.noAge;st.noAge=true;n=results().filter(e=>!hasAge(e)).length;st.noAge=k}
  $('#agel').innerHTML=n?'<span>'+esc(t(st.noAge?'na_in':'na_more',n))+'</span> <button class="linkb" id="nab" aria-pressed="'+st.noAge+'">'+t(st.noAge?'na_hide':'na_show')+'</button>':''}
+/* Regions in the list: mine first once a location is set, the rest in the usual order */
+function myReg(){const h=st.here;if(!h)return null;return CITIES.reduce((x,y)=>km(h.lat,h.lng,y.lat,y.lng)<km(h.lat,h.lng,x.lat,x.lng)?y:x).r}
+function byRegion(r){const m=myReg(),a=REG.map(g=>[g,r.filter(e=>regOf(homeOf(e))===g[0])]).filter(x=>x[1].length);return m?[...a.filter(x=>x[0][0]===m),...a.filter(x=>x[0][0]!==m)]:a}
+/* How many places a region shows before "more": those recommended by two people or more, at least 3 and at most 12, plus any added in this visit,
+   so rich regions get more room than small, far ones. Short lists, and lists in A-Z order, are never cut. */
+const MIN3=3,MAX12=12,SHORTL=40;
+function firstN(items,total){if(total<=SHORTL||st.sort==='az')return items.length;
+ const n=Math.min(MAX12,Math.max(MIN3,items.filter(e=>recN(e)>1).length));return items.length-n<=2?items.length:n}
+function renderJump(){
+ $('#jump').innerHTML='<div class="box" role="dialog" aria-modal="true" aria-labelledby="jumpt"><div class="top"><h2 id="jumpt">'+t('jumpt')+'</h2><button class="ib" id="jumpx" aria-label="'+t('close')+'">'+svg('x')+'</button></div><div class="jl">'+
+  byRegion(results()).map(([g,a])=>'<button data-jr="'+g[0]+'"><span>'+esc(L==='he'?g[1]:g[2])+(g[0]===myReg()?' <small>'+t('myreg')+'</small>':'')+'</span><b>'+a.length+'</b></button>').join('')+'</div></div>';
+ $('#jump').classList.add('on');$('#jumpx').focus({preventScroll:true})}
+function closeJump(){$('#jump').classList.remove('on')}
+function toReg(id){closeJump();const el=$('#reg-'+id);if(el){const v=$('#listv');v.scrollTop+=el.getBoundingClientRect().top-v.getBoundingClientRect().top;el.querySelector('.rbar').focus({preventScroll:true})}}
 /* Everything that narrows the list right now, always in view; a tap removes it */
 function renderAct(){
  const a=[...CATS.filter(c=>st.cats.has(c[0])).map(c=>['c',c[0],SHORT[L][c[0]]]),...flagList().filter(x=>st.flags.has(x[0])).map(x=>['f',...x]),...REG.filter(g=>st.regs.has(g[0])).map(g=>['r',g[0],L==='he'?g[1]:g[2]]),
@@ -1338,9 +1360,10 @@ function renderList(){
  else if(placeQ()){const p=placeQ(),a=r.filter(e=>inPlace(e,p)),n=around(p);
   if(a.length)h+='<section class="reg"><h2>'+esc(cityFull(p))+' <span class="hint">('+a.length+')</span></h2><p class="fam"></p>'+a.map(e=>card(e)).join('')+'</section>';
   if(n.length)h+='<section class="reg"><h2>'+esc(t('nearto',cityName(p)))+' <span class="hint">('+n.length+')</span></h2><p class="fam">'+t('nearsub')+'</p>'+n.map(e=>card(e,'',p)).join('')+'</section>'}
- else for(const g of REG){const items=r.filter(e=>regOf(homeOf(e))===g[0]);if(!items.length)continue;
-  const lab=L==='he'?g[1]:g[2],sub=regSub(g);
-  h+='<section class="reg"><h2>'+esc(lab)+' <span class="hint">('+items.length+')</span></h2>'+'<p class="fam">'+esc(sub)+'</p>'+items.map(e=>card(e)).join('')+'</section>'}
+ else for(const[g,items]of byRegion(r)){
+  const lab=L==='he'?g[1]:g[2],f=firstN(items,r.length),first=items.filter((e,i)=>i<f||e.isNew),n=first.length,open=st.open.has(g[0]),mine=g[0]===myReg();
+  h+='<section class="reg" id="reg-'+g[0]+'"><h2><button class="rbar" data-jump aria-haspopup="dialog"><span class="rn">'+'<span class="rl">'+(mine?t('myreg')+': ':'')+esc(lab)+'</span><span class="rc">'+items.length+'</span></span><span class="rj">'+t('jump')+svg('down')+'</span></button></h2><p class="fam">'+esc(regSub(g))+'</p>'+(open?items:first).map(e=>card(e)).join('')+
+   (n<items.length?'<button class="btn wide rmore" data-ro="'+g[0]+'" aria-expanded="'+open+'">'+(open?t('rless'):t('rmore',items.length-n)+svg('down'))+'</button>':'')+'</section>'}
  if(r.length&&st.q&&!placeQ()&&qm().near)h='<p class="here">'+t('simil')+'</p>'+h;
  $('#list').innerHTML=h;
  renderMap(r)}
@@ -1652,6 +1675,7 @@ function route(){
 /* ---------- events ---------- */
 document.addEventListener('click',ev=>{
  if(ev.target.id==='rnd'){closeRandom();return}
+ if(ev.target.id==='jump'){closeJump();return}
  if(ev.target.id==='more'){if(!val('#mo_t'))closeMore();return}
  const b=ev.target.closest('button,a');if(!b)return;const id=b.id;
  if('rnd' in b.dataset){renderRandom();return}
@@ -1660,6 +1684,10 @@ document.addEventListener('click',ev=>{
  if(id==='morex'||id==='mored'||id==='morex2'){closeMore();return}
  if(id==='moreb'){renderMore();return}
  if(b.dataset.more){if(b.dataset.more==='det'){closeMore();location.hash='edit-'+moreId()}else renderNote(b.dataset.more);return}
+ if('jump' in b.dataset){renderJump();return}
+ if(id==='jumpx'){closeJump();return}
+ if(b.dataset.jr){toReg(b.dataset.jr);return}
+ if(b.dataset.ro){const k=b.dataset.ro,was=st.open.has(k);was?st.open.delete(k):st.open.add(k);renderList();if(was)toReg(k);return}
  if('sg' in b.dataset){renderSugg();return}
  if(id==='sgback'||id==='sgdone'){$('#sugg').classList.remove('on');return}
  if(id==='sgsend'){sendSugg();return}
@@ -1697,7 +1725,7 @@ document.addEventListener('click',ev=>{
 document.addEventListener('change',ev=>{const r=ev.target.dataset?.r;if(r){ev.target.checked?st.regs.add(r):st.regs.delete(r);renderList();$('#xshow').textContent=t('showN',results().length)}
  if(ev.target.id==='sort'){st.sort=ev.target.value;if(st.sort==='near'&&!st.here){renderCity();return}renderList()}});
 document.addEventListener('submit',ev=>{ev.preventDefault();ev.target.id==='sgf'?sendSugg():ev.target.id==='moref'?sendNote():saveForm()});
-document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){if($('#more').classList.contains('on'))closeMore();else if($('#sugg').classList.contains('on'))$('#sugg').classList.remove('on');else if($('#filters').classList.contains('on'))$('#filters').classList.remove('on');else if($('#cityd').classList.contains('on'))closeCity();else if($('#form').classList.contains('on'))closeForm();else if($('#detail').classList.contains('on'))up(st.view);else closeRandom()}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){if($('#jump').classList.contains('on'))closeJump();else if($('#more').classList.contains('on'))closeMore();else if($('#sugg').classList.contains('on'))$('#sugg').classList.remove('on');else if($('#filters').classList.contains('on'))$('#filters').classList.remove('on');else if($('#cityd').classList.contains('on'))closeCity();else if($('#form').classList.contains('on'))closeForm();else if($('#detail').classList.contains('on'))up(st.view);else closeRandom()}});
 let qt;$('#q').addEventListener('input',ev=>{clearTimeout(qt);qt=setTimeout(()=>{st.q=ev.target.value.trim();renderList()},120)});
 window.addEventListener('hashchange',route);
 
