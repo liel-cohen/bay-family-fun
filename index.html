@@ -999,7 +999,7 @@ unk:'לא ידוע',publish:'פרסום',save:'שמירת השינויים',canc
 e_name:'חסר שם למקום.',e_loc:'צריך לבחור עיר או להדביק קישור לגוגל מפות.',e_contact:'אסור לכתוב מספרי טלפון או כתובות מייל.',e_links:'אפשר עד שני קישורים.',e_maps:'הקישור לא נראה כמו קישור לגוגל מפות.',
 okt:'פורסם!',okp:'בתצוגה המקדימה השינוי נשמר רק עד רענון הדף. באתר עצמו: שינוי שעבר את הבדיקות האוטומטיות עולה מיד, וכל גרסה נשמרת.',okview:'לצפייה במקום',
 filt:'סינון',region:'אזור',ages:'גילאים',practical:'מידע שימושי',showN:n=>'הצגת '+n+' מקומות',
-cityt:'מאיפה יוצאים?',cityweb:'בחרו עיר או השתמשו במיקום שלכם.',cityh:'בתצוגה המקדימה אין גישה למיקום הטלפון, אז בוחרים עיר. באתר עצמו יהיה גם כפתור ״המיקום שלי״.',useloc:'המיקום שלי',nogeo:'אין גישה למיקום. בחרו עיר.',
+cityt:'מאיפה יוצאים?',addloc:'הוספת מיקום כדי לראות מרחקים',rmloc:'הסרה',cityweb:'בחרו עיר או השתמשו במיקום שלכם. המיקום נשאר במכשיר ולא נשלח לאתר.',cityh:'בתצוגה המקדימה אין גישה למיקום הטלפון, אז בוחרים עיר. באתר עצמו יהיה גם כפתור ״המיקום שלי״.',useloc:'המיקום שלי',nogeo:'אין גישה למיקום. בחרו עיר.',
 pricefree:'כניסה חופשית',adult:'מבוגר',kid:'ילד',paysfrom:a=>'ילדים משלמים מגיל '+a,newtag:'חדש',
 agesT:r=>'גילאי '+r,agesAll:'כל הגילאים',agesh:'אפשר לבחור כמה',na_more:n=>n==1?'יש עוד מקום אחד בלי מידע על גיל':'יש עוד '+n+' מקומות בלי מידע על גיל',na_in:n=>n==1?'כולל מקום אחד בלי מידע על גיל':'כולל '+n+' מקומות בלי מידע על גיל',na_show:'הצגה',na_hide:'הסתרה',na_tag:'גיל לא ידוע',na_opt:'ללא מידע על גיל',branches:n=>n+' סניפים',brh:'סניפים',spots:n=>n+' מקומות',spoth:'איפה',brsort:'בחרו עיר כדי לראות קודם את הסניף הקרוב',brnote:'זו רשת עם כמה סניפים. סניף חסר או נסגר? חזרו לעמוד המקום, לחצו על ״יש לי מה להוסיף״ ובחרו ״משהו כאן לא נכון״.',gmshort:'גוגל מפות',rnd:'הגרלה',rndt:'מקום אקראי',rndall:n=>'מתוך כל '+n+' המקומות',rndsome:n=>'מתוך '+n+' מקומות שמתאימים לחיפוש ולסינון',rndone:'רק מקום אחד מתאים לחיפוש ולסינון',
 rndw:'ככל שיש למקום יותר המלצות, הסיכוי שלו לעלות גבוה יותר.',again:'עוד הגרלה',openp:'לפרטי המקום',
@@ -1027,7 +1027,7 @@ unk:'Unknown',publish:'Publish',save:'Save changes',cancel:'Cancel',
 e_name:'The place needs a name.',e_loc:'Choose a city or paste a Google Maps link.',e_contact:'Phone numbers and email addresses are not allowed.',e_links:'Up to two links.',e_maps:'That doesn’t look like a Google Maps link.',
 okt:'Published!',okp:'In this preview the change lasts until you reload. On the live site, a change that passes the automatic checks goes live at once and every version is kept.',okview:'View the place',
 filt:'Filters',region:'Region',ages:'Ages',practical:'Practical',showN:n=>'Show '+n+' places',
-cityt:'Where are you starting from?',cityweb:'Pick a city or use your location.',cityh:'This preview can’t use your phone’s location, so pick a city. The live site will also have a “my location” button.',useloc:'My location',nogeo:'Location not available. Pick a city.',
+cityt:'Where are you starting from?',addloc:'Add a location to see distances',rmloc:'Remove',cityweb:'Pick a city or use your location. Your location stays on your device and is not sent to the site.',cityh:'This preview can’t use your phone’s location, so pick a city. The live site will also have a “my location” button.',useloc:'My location',nogeo:'Location not available. Pick a city.',
 pricefree:'Free entry',adult:'Adult',kid:'Kid',paysfrom:a=>'Kids pay from age '+a,newtag:'new',
 agesT:r=>'Ages '+r,agesAll:'All ages',agesh:'choose as many as fit',na_more:n=>n==1?'1 more place has no age info':n+' more places have no age info',na_in:n=>n==1?'Including 1 place with no age info':'Including '+n+' places with no age info',na_show:'Show',na_hide:'Hide',na_tag:'Age unknown',na_opt:'No age info',branches:n=>n+' branches',brh:'Branches',spots:n=>n+' locations',spoth:'Locations',brsort:'Choose a city to see the nearest branch first',brnote:'This is a chain with several branches. Is one missing or closed? Go back to the place, tap “I have something to add” and choose “Something here is wrong”.',gmshort:'Google Maps',rnd:'Random',rndt:'Random place',rndall:n=>'Out of all '+n+' places',rndsome:n=>'Out of '+n+' places that match your search and filters',rndone:'Only one place matches your search and filters',
 rndw:'The more recommendations a place has, the likelier it is to come up.',again:'Pick another',openp:'See details',
@@ -1215,7 +1215,7 @@ function renderList(){
  const r=sorted(results());
  $('#count').textContent=t('places',r.length);
  const n=st.cats.size+st.regs.size+st.ages.size+st.flags.size+(st.noAge?1:0);const fc=$('#fcount');fc.hidden=!n;fc.textContent=n;
- $('#here').innerHTML=st.here?esc(t('from'))+' <b>'+esc(L==='he'?st.here.he:st.here.en)+'</b> <button class="linkb" id="chg">'+t('change')+'</button>':'';
+ $('#here').innerHTML=st.here?esc(t('from'))+' <b>'+esc(L==='he'?st.here.he:st.here.en)+'</b> <button class="linkb" id="chg">'+t('change')+'</button><button class="linkb" id="rmloc">'+t('rmloc')+'</button>':'<button class="linkb i2" id="chg">'+svg('nav')+t('addloc')+'</button>';
  let h='';
  if(!r.length)h='<p class="empty">'+t('none')+'</p>';
  else if(st.sort==='near'&&st.here)h=r.map(e=>card(e)).join('');
@@ -1387,7 +1387,7 @@ function saveForm(){
  const by=val('#fi_by');
  let e=id?E.find(x=>x.id===id):null;
  if(!e){let c=CITY[city]?city:null,lat,lng,near=false;
-  if(c){lat=CITY[c].lat+(Math.random()-.5)*.01;lng=CITY[c].lng+(Math.random()-.5)*.01}else{const b=st.here||CITY['Sunnyvale'];c=b.en||'Sunnyvale';lat=(b.lat||37.37)+.01;lng=(b.lng||-122.03)+.01;near=true}
+  if(c){lat=CITY[c].lat+(Math.random()-.5)*.01;lng=CITY[c].lng+(Math.random()-.5)*.01}else{const b=st.here||CITY['Sunnyvale'];c=CITIES.reduce((x,y)=>km(b.lat,b.lng,y.lat,y.lng)<km(b.lat,b.lng,x.lat,x.lng)?y:x).en;lat=b.lat+.01;lng=b.lng+.01;near=true}
   e={id:nextId++,name,cats:[],city:c,near,lat,lng,addr:'',web:'',rec:1,desc:'',tips:[],upd:TODAY+'-01',f:{},isNew:true,addedBy:by};E.push(e)}
  const before=canon(e);
  const bl=x=>x==null||(Array.isArray(x)&&!x.length)?'':x,ch=(a,b)=>JSON.stringify(bl(a))!==JSON.stringify(bl(b));
@@ -1426,6 +1426,10 @@ function renderFilters(){
  '</div></div><div class="ovf"><button class="btn pri wide" id="xshow">'+t('showN',cnt())+'</button></div>';
  $('#filters').classList.add('on');$('#filters .ovb').scrollTop=y}
 
+/* "Nearest" needs a location: without one, go back to the most recommended first */
+function noNear(){if(st.sort==='near'&&!st.here){st.sort='rec';$('#sort').value='rec'}}
+function closeCity(){$('#cityd').classList.remove('on');noNear();renderList()}
+function setHere(){closeCity();if($('#detail').classList.contains('on'))route()}
 function renderCity(){
  $('#cityd').innerHTML='<div class="ovh"><button class="ib" id="cback" aria-label="'+t('close')+'">'+svg('x')+'</button><h2>'+t('cityt')+'</h2></div><div class="ovb"><div class="wrap"><p class="hint">'+(WEB?t('cityweb'):t('cityh'))+'</p><button class="btn" id="cgeo">'+svg('nav')+t('useloc')+'</button><div class="rlist" style="margin-top:12px">'+
  REG.map(g=>'<h3 class="sec">'+esc(L==='he'?g[1]:g[2])+'</h3><div class="fchips">'+cityIn(g[0]).map(c=>'<button class="chip" data-city="'+esc(c.en)+'">'+esc(L==='he'?c.he:c.en)+'</button>').join('')+'</div>').join('')+'</div></div></div>';
@@ -1570,14 +1574,15 @@ document.addEventListener('click',ev=>{
  if(b.dataset.xc||b.dataset.xa||b.dataset.xf){const[s,v]=b.dataset.xc?[st.cats,b.dataset.xc]:b.dataset.xa?[st.ages,b.dataset.xa]:[st.flags,b.dataset.xf];s.has(v)?s.delete(v):s.add(v);renderFilters();renderChips();renderList();return}
  if(id==='nab'){st.noAge=!st.noAge;renderList();$('#nab')?.focus({preventScroll:true});return}
  if(id==='chg'){renderCity();return}
- if(id==='cback'){$('#cityd').classList.remove('on');if(!st.here){st.sort='rec';$('#sort').value='rec';renderList()}return}
- if(b.dataset.city){const c=CITY[b.dataset.city];st.here={en:c.en,he:c.he,lat:c.lat,lng:c.lng};store.set('here',st.here);$('#cityd').classList.remove('on');st.sort='near';$('#sort').value='near';renderList();if($('#detail').classList.contains('on'))route();return}
- if(id==='cgeo'){try{navigator.geolocation.getCurrentPosition(p=>{st.here={en:'my location',he:'המיקום שלי',lat:p.coords.latitude,lng:p.coords.longitude};$('#cityd').classList.remove('on');st.sort='near';$('#sort').value='near';renderList();if($('#detail').classList.contains('on'))route()},()=>toast(t('nogeo')),{timeout:6000})}catch(e){toast(t('nogeo'))}return}
+ if(id==='cback'){closeCity();return}
+ if(b.dataset.city){const c=CITY[b.dataset.city];st.here={en:c.en,he:c.he,lat:c.lat,lng:c.lng};store.set('here',st.here);setHere();return}
+ if(id==='rmloc'){st.here=null;store.set('here',null);noNear();renderList();return}
+ if(id==='cgeo'){try{navigator.geolocation.getCurrentPosition(p=>{st.here={en:'my location',he:'המיקום שלי',lat:p.coords.latitude,lng:p.coords.longitude};setHere()},()=>toast(t('nogeo')),{timeout:6000})}catch(e){toast(t('nogeo'))}return}
 });
 document.addEventListener('change',ev=>{const r=ev.target.dataset?.r;if(r){ev.target.checked?st.regs.add(r):st.regs.delete(r);renderList();$('#xshow').textContent=t('showN',results().length)}
  if(ev.target.id==='sort'){st.sort=ev.target.value;if(st.sort==='near'&&!st.here){renderCity();return}renderList()}});
 document.addEventListener('submit',ev=>{ev.preventDefault();ev.target.id==='sgf'?sendSugg():ev.target.id==='moref'?sendNote():saveForm()});
-document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){if($('#more').classList.contains('on'))closeMore();else if($('#sugg').classList.contains('on'))$('#sugg').classList.remove('on');else if($('#filters').classList.contains('on'))$('#filters').classList.remove('on');else if($('#cityd').classList.contains('on'))$('#cityd').classList.remove('on');else if($('#form').classList.contains('on'))closeForm();else if($('#detail').classList.contains('on'))up(st.view);else closeRandom()}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){if($('#more').classList.contains('on'))closeMore();else if($('#sugg').classList.contains('on'))$('#sugg').classList.remove('on');else if($('#filters').classList.contains('on'))$('#filters').classList.remove('on');else if($('#cityd').classList.contains('on'))closeCity();else if($('#form').classList.contains('on'))closeForm();else if($('#detail').classList.contains('on'))up(st.view);else closeRandom()}});
 let qt;$('#q').addEventListener('input',ev=>{clearTimeout(qt);qt=setTimeout(()=>{st.q=ev.target.value.trim();renderList()},120)});
 window.addEventListener('hashchange',route);
 
